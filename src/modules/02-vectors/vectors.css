@@ -1,0 +1,33 @@
+.vec-pair {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; margin: 22px 0 10px;
+}
+@media (max-width: 760px) { .vec-pair { grid-template-columns: 1fr; } }
+
+.print { background: var(--sunken); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.print-select {
+  font-size: 1.4rem; font-weight: 600; padding: 6px 10px; border-radius: 10px;
+  border: 2px solid; background: var(--card); color: var(--ink); align-self: flex-start; cursor: pointer;
+}
+.print-group { font-size: 0.85rem; font-weight: 600; }
+.bars { width: 100%; height: auto; margin-top: 6px; }
+.bars-axis { stroke: var(--line-strong); stroke-width: 1; }
+.bar { transition: y .45s ease, height .45s ease, fill .45s ease; }
+.barcode { display: grid; grid-template-columns: repeat(32, 1fr); height: 18px; border-radius: 4px; overflow: hidden; }
+.barcode span { transition: background .45s ease; }
+.nums { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px 6px; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-top: 6px; }
+
+.gauge { display: flex; flex-direction: column; align-items: center; width: 150px; justify-self: center; }
+.gauge svg { width: 150px; }
+.gauge-track, .gauge-fill { fill: none; stroke-width: 10; stroke-linecap: round; }
+.gauge-track { stroke: var(--sunken); }
+.gauge-fill { transition: stroke-dasharray .6s ease; }
+.gauge-fill.good { stroke: var(--good); }
+.gauge-fill.warn { stroke: var(--warn); }
+.gauge-fill.bad { stroke: var(--bad); }
+.gauge-needle { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; transition: transform .6s cubic-bezier(.3,1.4,.5,1); }
+.gauge-hub { fill: var(--ink); }
+.gauge-pct { font-size: 2rem; font-weight: 600; line-height: 1.1; }
+.gauge-verdict { font-size: 0.9rem; font-weight: 600; }
+.gauge-verdict.good { color: var(--good); }
+.gauge-verdict.warn { color: var(--warn); }
+.gauge-verdict.bad { color: var(--bad); }

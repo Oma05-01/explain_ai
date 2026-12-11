@@ -1,0 +1,45 @@
+.tok-input-label { font-size: 0.85rem; color: var(--muted); display: block; margin-bottom: 6px; }
+.tok-input {
+  width: 100%; font-size: 1.35rem; padding: 14px 16px; border-radius: 14px;
+  border: 1.5px solid var(--line-strong); background: var(--card); color: var(--ink);
+  outline: none; transition: border-color .2s;
+}
+.tok-input:focus { border-color: var(--accent); }
+
+.tok-arrow {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  color: var(--muted); font-size: 0.9rem; margin: 22px 0 14px;
+}
+.tok-arrow span { font-size: 1.4rem; display: inline-block; animation: snip 1.6s ease-in-out infinite; }
+@keyframes snip { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-25deg); } }
+
+.tok-out {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: flex-start;
+  min-height: 64px; padding: 18px; border-radius: 18px; background: var(--sunken);
+}
+.chip {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 12px; border-radius: 10px; color: var(--chip-ink);
+  font-size: 1.25rem; font-family: var(--mono); white-space: pre;
+  animation: pop .35s cubic-bezier(.3,1.6,.5,1) both;
+}
+.chip.fragment { outline: 2px dashed var(--chip-ink); outline-offset: -4px; opacity: .85; }
+.chip-id { font-size: 0.72rem; opacity: .75; font-family: var(--mono); }
+@keyframes pop { from { transform: scale(.4) translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.tok-stats { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 22px 0 6px; }
+.tok-stats-arrow { font-size: 1.4rem; color: var(--muted); }
+.stat { display: flex; flex-direction: column; align-items: center; min-width: 72px; }
+.stat-num { font-size: 2.2rem; font-weight: 600; line-height: 1; }
+.stat.hl .stat-num { color: var(--accent); }
+.stat-label { font-size: 0.85rem; color: var(--muted); }
+
+.meter { flex: 1 1 220px; max-width: 320px; }
+.meter-track { height: 12px; border-radius: 6px; background: var(--sunken); overflow: hidden; }
+.meter-fill { height: 100%; border-radius: 6px; transition: width .5s ease, background .3s; }
+.meter-fill.low { background: var(--good); }
+.meter-fill.mid { background: var(--warn); }
+.meter-fill.high { background: var(--bad); }
+.meter-label { font-size: 0.85rem; color: var(--muted); }
+
+.muted { color: var(--muted); margin: 0; }
