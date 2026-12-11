@@ -14,7 +14,6 @@ export const tokenColors = [
 export function Takeaway({ children }) {
   return (
     <div className="takeaway">
-      <span className="takeaway-icon" aria-hidden="true">💡</span>
       <div>{children}</div>
     </div>
   );
