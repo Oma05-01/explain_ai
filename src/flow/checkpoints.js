@@ -6,6 +6,11 @@
 import Tokenization from "../modules/01-tokenization/index.jsx";
 import Vectors from "../modules/02-vectors/index.jsx";
 import WordMap from "../modules/03-word-map/index.jsx";
+import Attention from "../modules/04-attention/index.jsx";
+import Layers from "../modules/05-layers/index.jsx";
+import NextWord from "../modules/06-next-word/index.jsx";
+import Chunking from "../modules/07-chunking/index.jsx";
+import Rag from "../modules/08-rag/index.jsx";
 
 export const checkpoints = [
   {
@@ -32,8 +37,44 @@ export const checkpoints = [
     Component: WordMap,
     ready: true,
   },
-  { id: "attention", short: "Look around", title: "Words look at each other", ready: false },
-  { id: "next-word", short: "Guess next", title: "Guessing the next word", ready: false },
-  { id: "chunking", short: "Chunk", title: "Cutting big documents into chunks", ready: false },
-  { id: "rag", short: "Look it up", title: "Looking things up before answering", ready: false },
+  {
+    id: "attention",
+    short: "Look around",
+    title: "Words look at each other",
+    idea: "Each word looks back at the words before it and borrows meaning from them. That's called attention.",
+    Component: Attention,
+    ready: true,
+  },
+  {
+    id: "layers",
+    short: "Build up",
+    title: "Understanding is built floor by floor",
+    idea: "An AI is a tall stack of layers. Each one reads what the floors below worked out and adds a little more.",
+    Component: Layers,
+    ready: true,
+  },
+  {
+    id: "next-word",
+    short: "Guess next",
+    title: "Writing is just guessing the next piece",
+    idea: "An AI writes by scoring every possible next piece, picking one, adding it, and repeating.",
+    Component: NextWord,
+    ready: true,
+  },
+  {
+    id: "chunking",
+    short: "Chunk",
+    title: "Big documents get cut into chunks",
+    idea: "To search a long document, it's cut into small chunks first. Where you cut decides what survives.",
+    Component: Chunking,
+    ready: true,
+  },
+  {
+    id: "rag",
+    short: "Look it up",
+    title: "Looking things up before answering",
+    idea: "Instead of answering from memory, the AI finds the most relevant chunks and answers from those.",
+    Component: Rag,
+    ready: true,
+  },
 ];

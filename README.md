@@ -8,10 +8,11 @@ Each AI function is a **stop on a route**: you tap, drag and play instead of rea
 | 1 · Chop: text → tokens | `src/modules/01-tokenization` | ✅ built |
 | 2 · Fingerprint: tokens → vectors | `src/modules/02-vectors` | ✅ built |
 | 3 · Map: the meaning map | `src/modules/03-word-map` | ✅ built |
-| 4 · Look around: attention | `src/modules/04-attention` | planned |
-| 5 · Guess next: next-word prediction | `src/modules/05-next-word` | planned |
-| 6 · Chunk: chunking documents | `src/modules/06-chunking` | planned |
-| 7 · Look it up: RAG | `src/modules/07-rag` | planned |
+| 4 · Look around: attention | `src/modules/04-attention` | ✅ built |
+| 5 · Build up: layers | `src/modules/05-layers` | ✅ built |
+| 6 · Guess next: next-word prediction | `src/modules/06-next-word` | ✅ built |
+| 7 · Chunk: chunking documents | `src/modules/07-chunking` | ✅ built |
+| 8 · Look it up: RAG | `src/modules/08-rag` | ✅ built |
 
 Each module folder has its own `README.md` describing the idea, the interaction and how it works.
 
@@ -27,7 +28,7 @@ npm run build    # production build into dist/
 
 ```
 src/
-  App.jsx                 route state (hash-based: #tokens, #vectors, #word-map)
+  App.jsx                 route state (hash-based: #tokens, #vectors, #word-map, #attention, …)
   flow/
     checkpoints.js        the ordered list of stops — register new modules here
     RouteBar.jsx          the "bus route" progress bar
@@ -36,6 +37,7 @@ src/
     ui.jsx                Takeaway box, Pills, token colours
     colors.js             negative → positive colour scale
     wordSpace.js          words, groups, map positions and fingerprints (used by stops 2 and 3)
+    handbook.js           the made-up staff handbook (used by stops 6 and 7)
   modules/
     01-tokenization/ …    one folder per AI function
 ```

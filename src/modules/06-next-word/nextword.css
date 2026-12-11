@@ -1,0 +1,37 @@
+.nw-sentence {
+  font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 600; line-height: 1.35;
+  padding: 20px; border-radius: 18px; background: var(--sunken); min-height: 90px;
+}
+.nw-start { color: var(--muted); }
+.nw-word { color: var(--accent); display: inline-block; white-space: pre; animation: fly .45s cubic-bezier(.3,1.5,.5,1) both; }
+.nw-word.dot { color: var(--ink); }
+@keyframes fly { from { opacity: 0; transform: translateY(26px) scale(.8); } to { opacity: 1; transform: none; } }
+.nw-caret { color: var(--accent); animation: blink 1s steps(2) infinite; margin-left: 3px; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.nw-q { margin: 20px 0 10px; font-weight: 600; }
+.nw-bars { display: flex; flex-direction: column; gap: 6px; }
+.nw-row {
+  display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 12px;
+  background: none; border: 0; padding: 6px 8px; border-radius: 10px; cursor: pointer; color: var(--ink); text-align: left;
+  animation: pop-in .35s ease both;
+}
+.nw-row:hover { background: var(--sunken); }
+.nw-row:focus-visible { outline: 2px solid var(--accent); }
+@keyframes pop-in { from { opacity: 0; transform: translateX(-10px); } }
+.nw-label { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nw-track { height: 22px; background: var(--sunken); border-radius: 6px; overflow: hidden; }
+.nw-fill { display: block; height: 100%; background: var(--accent); border-radius: 6px; transition: width .4s ease; }
+.nw-pct { font-size: 0.9rem; color: var(--muted); text-align: right; }
+@media (max-width: 560px) { .nw-row { grid-template-columns: 100px 1fr 40px; gap: 8px; } }
+
+.nw-controls { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 16px; }
+.nw-temp { flex: 1 1 240px; display: flex; flex-direction: column; gap: 4px; font-size: 0.95rem; }
+.nw-temp input { width: 100%; accent-color: var(--accent); }
+
+.nw-done { text-align: center; margin: 20px 0 6px; }
+.nw-done p { font-weight: 600; margin: 0 0 10px; }
+
+.nw-loop { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; font-size: 0.85rem; color: var(--muted); }
+.nw-loop span:not(.nw-back):nth-child(odd) { background: var(--sunken); padding: 4px 10px; border-radius: 999px; }
+.nw-back { color: var(--accent); font-weight: 600; }

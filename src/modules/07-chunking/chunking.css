@@ -1,0 +1,19 @@
+.ch-controls { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; margin: 18px 0; }
+.ch-slider { flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; }
+.ch-slider input { width: 100%; accent-color: var(--accent); }
+.ch-count { font-size: 0.9rem; color: var(--muted); text-align: center; }
+.ch-count span { display: block; font-size: 2rem; font-weight: 600; color: var(--accent); line-height: 1; }
+
+.ch-doc { background: var(--card); border: 1px solid var(--line-strong); border-radius: 14px; padding: 18px 20px; }
+.ch-doc-title { font-weight: 700; margin-bottom: 8px; }
+.ch-doc p { margin: 0; line-height: 2.1; font-size: 1.02rem; }
+.ch-w { color: var(--chip-ink); padding: 3px 2px; border-radius: 4px; transition: background .3s; }
+.ch-w.fact { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ch-cut { font-size: 0.72rem; font-weight: 700; color: var(--accent); margin: 0 3px 0 6px; vertical-align: super; }
+
+.ch-check { margin-top: 16px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid; font-size: 0.98rem; }
+.ch-check.ok { border-color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--card)); }
+.ch-check.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--card)); }
+.ch-pieces { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.ch-piece { border-left: 5px solid; border-radius: 0; padding: 4px 10px; background: var(--card); font-style: italic; }
+.ch-piece-tag { font-style: normal; font-size: 0.75rem; font-weight: 700; color: var(--chip-ink); padding: 1px 8px; border-radius: 999px; margin-right: 8px; }
