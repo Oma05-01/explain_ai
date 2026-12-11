@@ -9,8 +9,9 @@ import WordMap from "../modules/03-word-map/index.jsx";
 import Attention from "../modules/04-attention/index.jsx";
 import Layers from "../modules/05-layers/index.jsx";
 import NextWord from "../modules/06-next-word/index.jsx";
-import Chunking from "../modules/07-chunking/index.jsx";
-import Rag from "../modules/08-rag/index.jsx";
+import Training from "../modules/07-training/index.jsx";
+import Chunking from "../modules/08-chunking/index.jsx";
+import Rag from "../modules/09-rag/index.jsx";
 
 export const checkpoints = [
   {
@@ -59,6 +60,14 @@ export const checkpoints = [
     title: "Writing is just guessing the next piece",
     idea: "An AI writes by scoring every possible next piece, picking one, adding it, and repeating.",
     Component: NextWord,
+    ready: true,
+  },
+  {
+    id: "training",
+    short: "Practise",
+    title: "Where the knowledge comes from: practice",
+    idea: "Nobody teaches an AI facts one by one. It plays fill-in-the-blank on huge amounts of text and gets nudged after every guess.",
+    Component: Training,
     ready: true,
   },
   {

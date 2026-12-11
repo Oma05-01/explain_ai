@@ -11,8 +11,9 @@ Each AI function is a **stop on a route**: you tap, drag and play instead of rea
 | 4 · Look around: attention | `src/modules/04-attention` | ✅ built |
 | 5 · Build up: layers | `src/modules/05-layers` | ✅ built |
 | 6 · Guess next: next-word prediction | `src/modules/06-next-word` | ✅ built |
-| 7 · Chunk: chunking documents | `src/modules/07-chunking` | ✅ built |
-| 8 · Look it up: RAG | `src/modules/08-rag` | ✅ built |
+| 7 · Practise: training | `src/modules/07-training` | ✅ built |
+| 8 · Chunk: chunking documents | `src/modules/08-chunking` | ✅ built |
+| 9 · Look it up: RAG | `src/modules/09-rag` | ✅ built |
 
 Each module folder has its own `README.md` describing the idea, the interaction and how it works.
 
