@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
-import { words, groups, mysteryWords, distance, nearestGroup } from "../../shared/wordSpace.js";
-import { Takeaway } from "../../shared/ui.jsx";
+import { words, groups, mysteryWords, distance, nearestGroup, fingerprint } from "../../shared/wordSpace.js";
+import { divergingColor } from "../../shared/colors.js";
+import { Takeaway, ModalButton } from "../../shared/ui.jsx";
 import "./wordmap.css";
 
 // Map units (0–100) → SVG pixels.
@@ -193,6 +194,10 @@ export default function WordMap() {
         </aside>
       </div>
 
+      <ModalButton label="What is this map, and how is it made?" title="From fingerprint to a dot on the map">
+        <MapExplained word={selected} point={selPoint} />
+      </ModalButton>
+
       <Takeaway>
         {moved ? (
           <>
@@ -225,5 +230,74 @@ function WordDot({ p, color, selected, mystery, onDown }) {
       <circle r={selected ? 11 : 8} fill={mystery ? "var(--card)" : color} className="wm-dot" />
       <text x="14" y="7" className="wm-label">{mystery ? `? ${p.w}` : p.w}</text>
     </g>
+  );
+}
+
+// From fingerprint to dot: squash many numbers down to two, like a shadow.
+function MapExplained({ word, point }) {
+  const print = point ? fingerprint(point.x, point.y, word) : [];
+  const lagos = words.find((w) => w.w === "Lagos");
+  const abuja = words.find((w) => w.w === "Abuja");
+  const jollof = words.find((w) => w.w === "jollof");
+  return (
+    <>
+      <div className="mx-steps">
+        <div className="mx-step">
+          <div className="mx-n">1</div>
+          <div className="mx-visual">
+            <div className="mx-barcode">
+              {print.map((v, i) => <span key={i} style={{ background: divergingColor(v) }} />)}
+            </div>
+          </div>
+          <div className="mx-text">Every word has a fingerprint of many numbers (stop 2). Here's <strong>{word}</strong>'s.</div>
+        </div>
+        <div className="mx-step">
+          <div className="mx-n">2</div>
+          <div className="mx-visual">
+            <svg viewBox="0 0 160 90" className="mx-shadow" aria-hidden="true">
+              <circle cx="22" cy="18" r="9" className="mx-sun" />
+              <polygon points="55,30 85,22 95,48 65,56" className="mx-obj" />
+              <polygon points="65,56 95,48 95,62 65,70" className="mx-obj side" />
+              <ellipse cx="118" cy="78" rx="30" ry="7" className="mx-shade" />
+              <line x1="30" y1="24" x2="105" y2="74" className="mx-ray" />
+            </svg>
+          </div>
+          <div className="mx-text">
+            Too many numbers to draw, so they're squashed down to just two, like an object's shadow on the ground. The
+            shadow loses some detail but keeps the overall shape.
+          </div>
+        </div>
+        <div className="mx-step">
+          <div className="mx-n">3</div>
+          <div className="mx-visual mx-coords">
+            {point && (
+              <>
+                <span>across <b>{Math.round(point.x)}</b></span>
+                <span>down <b>{Math.round(point.y)}</b></span>
+              </>
+            )}
+          </div>
+          <div className="mx-text">Those two numbers are a spot on the map, so <strong>{word}</strong> becomes a dot.</div>
+        </div>
+      </div>
+
+      <div className="mx-dist">
+        <div className="mx-dist-row">
+          <span>Lagos ↔ Abuja</span>
+          <span className="mx-track"><span style={{ width: `${(distance(lagos, abuja) / 80) * 100}%` }} /></span>
+          <span>close: used alike</span>
+        </div>
+        <div className="mx-dist-row">
+          <span>Lagos ↔ jollof</span>
+          <span className="mx-track"><span style={{ width: `${(distance(lagos, jollof) / 80) * 100}%` }} /></span>
+          <span>far: used differently</span>
+        </div>
+      </div>
+      <p>
+        <strong>Distance means difference.</strong> Close dots have similar fingerprints, far dots don't. The groups
+        weren't drawn by anyone: they formed during training (<a href="#training">stop 7</a>). Real AIs build this map in
+        thousands of directions, which no one can picture. Squashing it to two is how researchers look at it too.
+      </p>
+    </>
   );
 }

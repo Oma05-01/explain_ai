@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { loadTokenizer, tokenize, countWords } from "./tokenize.js";
-import { Takeaway, Pills, tokenColors } from "../../shared/ui.jsx";
+import { loadTokenizer, tokenize, countWords, pieceLabel, dictionarySize } from "./tokenize.js";
+import { Takeaway, Pills, Explain, ModalButton, tokenColors } from "../../shared/ui.jsx";
+import BpeDemo from "./BpeDemo.jsx";
 import "./tokenization.css";
 
 const examples = [
@@ -16,6 +17,7 @@ export default function Tokenization() {
   const [enc, setEnc] = useState(null);
   const [text, setText] = useState(examples[0].value);
   const [showIds, setShowIds] = useState(false);
+  const [picked, setPicked] = useState(0);
 
   useEffect(() => {
     loadTokenizer().then(setEnc);
@@ -25,6 +27,7 @@ export default function Tokenization() {
   const words = countWords(text);
   const ratio = words ? tokens.length / words : 0;
   const hasFragments = tokens.some((t) => t.fragment);
+  const pickedIndex = Math.min(picked, Math.max(0, tokens.length - 1));
 
   return (
     <div className="tok">
@@ -50,9 +53,13 @@ export default function Tokenization() {
         {tokens.map((t, i) => (
           <span
             key={`${text}-${i}`}
-            className={`chip ${t.fragment ? "fragment" : ""}`}
+            className={`chip ${t.fragment ? "fragment" : ""} ${showIds ? "pickable" : ""} ${showIds && i === pickedIndex ? "picked" : ""}`}
             style={{ background: tokenColors[i % tokenColors.length], animationDelay: `${Math.min(i, 30) * 45}ms` }}
             title={t.fragment ? "Only part of a letter" : `Piece #${i + 1}`}
+            onClick={showIds ? () => setPicked(i) : undefined}
+            role={showIds ? "button" : undefined}
+            tabIndex={showIds ? 0 : undefined}
+            onKeyDown={showIds ? (e) => (e.key === "Enter" || e.key === " ") && setPicked(i) : undefined}
           >
             <span className="chip-text">{t.label}</span>
             {showIds && <span className="chip-id">{t.id}</span>}
@@ -75,6 +82,17 @@ export default function Tokenization() {
         Show the numbers the AI actually sees
       </label>
 
+      {showIds && enc && tokens.length > 0 && (
+        <>
+          <Explain title="What do these numbers mean?" open>
+            <NumbersExplained enc={enc} tokens={tokens} index={pickedIndex} />
+          </Explain>
+          <ModalButton label="How were these numbers made?" title="Build a mini dictionary, the way the AI's was built">
+            <BpeDemo />
+          </ModalButton>
+        </>
+      )}
+
       {ratio >= 2 && (
         <Takeaway>
           <strong>Some languages get cut into many more pieces.</strong> The AI learned its pieces mostly from
@@ -92,6 +110,54 @@ export default function Tokenization() {
       )}
 
       <p className="fine">␣ marks a space. Real tokenizer (used by GPT-4-era models). Every AI has its own, but they all work this way.</p>
+    </div>
+  );
+}
+
+// Shows that a token's number is just its line in the AI's dictionary.
+function NumbersExplained({ enc, tokens, index }) {
+  const t = tokens[index];
+  const rows = [-2, -1, 0, 1, 2]
+    .map((d) => ({ id: t.id + d, label: pieceLabel(enc, t.id + d), me: d === 0 }))
+    .filter((r) => r.label !== null);
+  return (
+    <div className="numx">
+      <div className="numx-step">
+        <span className="numx-n">1</span>
+        <div>
+          <strong>Every piece has a line number in the AI's dictionary.</strong> The dictionary has{" "}
+          {dictionarySize(enc).toLocaleString()} pieces. Tap any piece above to look it up.
+        </div>
+      </div>
+      <div className="numx-dict" aria-label="Part of the AI's dictionary">
+        <div className="numx-dict-head"><span>Line</span><span>Piece</span></div>
+        {rows.map((r) => (
+          <div key={r.id} className={`numx-dict-row ${r.me ? "me" : ""}`}>
+            <span className="numx-id">{r.id}</span>
+            <span className="numx-piece">{r.label}</span>
+          </div>
+        ))}
+      </div>
+      <p className="ex-caption">Its neighbours in the dictionary have nothing to do with it.</p>
+
+      <div className="numx-step">
+        <span className="numx-n">2</span>
+        <div><strong>This is all the AI actually receives</strong>: no letters, just these numbers.</div>
+      </div>
+      <div className="numx-strip">
+        {tokens.map((tk, i) => (
+          <span key={i} style={{ background: tokenColors[i % tokenColors.length] }} className={i === index ? "me" : ""}>{tk.id}</span>
+        ))}
+      </div>
+
+      <div className="numx-step">
+        <span className="numx-n">3</span>
+        <div>
+          <strong>The number is only a label, like a house number.</strong> It tells you <em>when</em> the piece was
+          added to the dictionary (see below), not what it means. Meaning arrives at the next stop, where each number is
+          swapped for a fingerprint. <a href="#vectors">Go to stop 2 →</a>
+        </div>
+      </div>
     </div>
   );
 }

@@ -68,3 +68,18 @@ export function countWords(text) {
   const m = text.trim().match(/\S+/g);
   return m ? m.length : 0;
 }
+
+// Label for one dictionary entry, for the "AI's dictionary" view.
+export function pieceLabel(enc, id) {
+  const bytes = enc.textMap.get(id);
+  if (!bytes) return null;
+  try {
+    return showable(strict.decode(bytes));
+  } catch {
+    return "(part of a letter)";
+  }
+}
+
+export function dictionarySize(enc) {
+  return enc.textMap.size;
+}

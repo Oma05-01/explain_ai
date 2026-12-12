@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createModel, step, guess, rightKind, sentences, groups } from "./sim.js";
-import { Takeaway } from "../../shared/ui.jsx";
+import { Takeaway, ModalButton } from "../../shared/ui.jsx";
+import PracticeExplained from "./PracticeExplained.jsx";
 import "./training.css";
 
 // Map units (0–100) → SVG units, leaving room on the right for labels.
@@ -72,6 +73,10 @@ export default function Training() {
         </div>
       </div>
 
+      <ModalButton label="What happens during practice?" title="What happens during one round of practice">
+        <PracticeExplained />
+      </ModalButton>
+
       <div className="tr-controls">
         <button className="btn primary" onClick={() => practise(1)} disabled={busy}>Practise 1 sentence</button>
         <button className="btn ghost" onClick={() => practise(100)} disabled={busy}>Practise 100</button>
@@ -81,7 +86,7 @@ export default function Training() {
 
       <div className="tr-grid">
         <div className="tr-game">
-          <div className="tr-panel-title">The fill-in-the-blank game</div>
+          <div className="tr-panel-title">Guess the next word</div>
           <p className="tr-sentence">
             {before}
             <span className={`tr-blank ${last ? "filled" : ""}`}>{last ? last.answer : "?"}</span>
@@ -128,24 +133,24 @@ export default function Training() {
 
       <Takeaway>
         {phase === 0 && (
-          <>A brand-new AI knows nothing. Its guesses are random and its map is a jumble. Press practise and watch.</>
+          <>A brand-new AI knows nothing. Its guesses are random and its map is a jumble. It plays the same guess-the-next-word game as stop 6, except now it gets told the right answer. Press practise and watch.</>
         )}
         {phase === 1 && (
           <>
-            Each round: guess the blank, see the real answer, nudge the map a tiny bit. One nudge does almost nothing.
+            Each round: guess the next word, see the real one, nudge the map a tiny bit. One nudge does almost nothing.
             Try practising 100.
           </>
         )}
         {phase === 2 && (
           <>
-            Groups are starting to form, and nobody is drawing them. Words that fit the same blanks keep getting pulled
+            Groups are starting to form, and nobody is drawing them. Words that fit the same gaps keep getting pulled
             toward the same spots. Keep going.
           </>
         )}
         {phase === 3 && (
           <>
-            <strong>That's training.</strong> Nobody taught it that jollof is food. It worked it out from which blanks
-            jollof fits. This is where the map in stop 3 and the fingerprints in stop 2 come from. Real AIs do this with
+            <strong>That's training.</strong> Nobody taught it that jollof is food. It worked it out from which sentences
+            jollof finishes. This is where the map in stop 3 and the fingerprints in stop 2 come from. Real AIs do this with
             trillions of words.
           </>
         )}

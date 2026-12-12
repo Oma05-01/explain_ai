@@ -54,3 +54,34 @@ src/
 - **Show, don't tell.** Every idea gets something to touch. Text is limited to a headline, one sentence and a takeaway.
 - **Relatable examples.** Lagos traffic, jollof and danfo alongside globally familiar words.
 - **Honest simplifications.** Where a demo is simplified, the fine print says so.
+
+## Questions and feedback
+
+Every stop ends with **People often ask…** (three questions with visual answers, in each module's `faq.jsx`) and a
+**Was this stop clear?** box. Deeper explanations open in a closable popup (`Modal`, `ModalButton` and `Stepper` in `src/shared/ui.jsx`), for example
+"What happens during practice?" on stop 7, so each page stays uncluttered. Answers are built from the shared picture blocks in `src/shared/visuals.jsx`
+(`Chips`, `Bars`, `Columns`, `Flow`, `Pair`, `Barcode`, `MiniMap`), so they all look alike.
+
+The site records three kinds of events (`src/shared/track.js`):
+
+| Event | When |
+|---|---|
+| `panel_open` | someone opens a "?" explanation panel |
+| `faq_open` | someone opens a "People often ask" question |
+| `modal_open` | someone opens a popup |
+| `feedback` | someone answers "Was this stop clear?" (with their note, if they typed one) |
+
+Each event looks like `{"type":"feedback","stop":"vectors","clear":false,"text":"…","at":"…","page":"vectors"}`.
+
+**While testing:** events are kept in your browser. Run `aiExplorerEvents()` in the browser console to see them.
+
+**To collect them for real:** create a `.env` file in the project folder with
+
+```
+VITE_FEEDBACK_URL=https://your-endpoint
+```
+
+then rebuild. Any URL that accepts a POST works, for example an n8n or Zapier webhook that appends rows to a Google
+Sheet, or a Formspree form. Events are sent as plain text containing JSON, so parse the body as JSON on the receiving
+side. Count which panels and questions get opened most and read the "what confused you" notes; those tell you which
+explanation to add next.

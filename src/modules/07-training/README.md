@@ -1,9 +1,9 @@
 # 07 · Training ("Practise")
 
-**Big idea:** nobody teaches an AI facts one by one. It plays fill-in-the-blank on huge amounts of text, sees the real answer, and gets nudged a tiny bit every time. Do that enough and meaning organises itself.
+**Big idea:** nobody teaches an AI facts one by one. It guesses the next word across huge amounts of text, sees the real one, and gets nudged a tiny bit every time. Do that enough and meaning organises itself.
 
 ## What the visitor does
-- Presses **Practise 1 sentence** and sees the blank ("I ate a plate of ___"), the AI's guesses, the real answer, and what got nudged.
+- Presses **Practise 1 sentence** and sees the gap ("I ate a plate of ___"), the AI's guesses, the real answer, and what got nudged.
 - Presses **Practise 100** and **Practise 1,000** and watches:
   - the meaning map go from jumble to tidy groups (food, places, transport…), with nobody drawing them,
   - "right kind of word" climb from ~15% to ~85%,

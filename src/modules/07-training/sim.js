@@ -1,6 +1,6 @@
 // A tiny, honest-in-spirit training simulation.
 //
-// The "AI" plays fill-in-the-blank. Every word and every sentence has a spot on a 2D map.
+// The "AI" plays guess-the-next-word: the blank is always the next word. Every word and every sentence has a spot on a 2D map.
 // The AI's guess for a blank favours words sitting close to that sentence's spot.
 // After each guess it is told the right answer and nudges the map:
 //   - the sentence's spot and the right word move toward each other,
@@ -12,17 +12,17 @@ import { groups } from "../../shared/wordSpace.js";
 
 export const sentences = [
   { text: "I ate a plate of ___", g: "food" },
-  { text: "Mama is frying ___ for dinner", g: "food" },
+  { text: "For dinner, Mama is frying ___", g: "food" },
   { text: "I took a ___ to work", g: "transport" },
-  { text: "The ___ was stuck at Ojota", g: "transport" },
-  { text: "She flew to ___ last week", g: "places" },
+  { text: "I was stuck at Ojota inside a ___", g: "transport" },
+  { text: "Last week she flew to ___", g: "places" },
   { text: "He grew up in ___", g: "places" },
   { text: "We stayed in because of the ___", g: "weather" },
   { text: "Everywhere was dusty from the ___", g: "weather" },
   { text: "After the match he felt so ___", g: "feelings" },
   { text: "The news made everyone ___", g: "feelings" },
-  { text: "My ___ battery is dead", g: "tech" },
-  { text: "NEPA took light, so my ___ ran out of power", g: "tech" },
+  { text: "The battery is dead on my ___", g: "tech" },
+  { text: "No light again, so we're relying on the ___", g: "tech" },
 ];
 
 export const vocab = [
